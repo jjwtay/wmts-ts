@@ -12,10 +12,12 @@ interface Manifest {
   readonly peerDependencies?: Readonly<Record<string, string>>;
 }
 
-const packages = globSync("*/package.json", { cwd: packagesDir }).map((file) => ({
-  dir: path.join(packagesDir, path.dirname(file)),
-  manifest: JSON.parse(readFileSync(path.join(packagesDir, file), "utf8")) as Manifest,
-}));
+const packages = globSync("*/package.json", { cwd: packagesDir })
+  .toSorted()
+  .map((file) => ({
+    dir: path.join(packagesDir, path.dirname(file)),
+    manifest: JSON.parse(readFileSync(path.join(packagesDir, file), "utf8")) as Manifest,
+  }));
 
 /** The npm packages that the modules under `dir` import, types included. */
 function importedPackages(dir: string): string[] {
@@ -31,9 +33,14 @@ function importedPackages(dir: string): string[] {
 
 describe("the packages", () => {
   it("are found, with their imports", () => {
-    expect(packages.map(({ manifest }) => manifest.name)).toEqual(["@wmts-ts/grid"]);
+    expect(packages.map(({ manifest }) => manifest.name)).toEqual([
+      "@wmts-ts/grid",
+      "@wmts-ts/request",
+      "@wmts-ts/wmts100",
+    ]);
     // It is for everything that has tiles, so it stays small.
     expect(importedPackages(packages[0]?.dir ?? "")).toEqual([]);
+    expect(importedPackages(packages[1]?.dir ?? "")).toEqual(["@wmts-ts/grid"]);
   });
 
   // The type declarations keep type-only imports, so those have to be installed too.

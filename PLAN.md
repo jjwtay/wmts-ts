@@ -4,12 +4,12 @@ The part of the [roadmap of wms-ts](https://github.com/jjwtay/wms-ts/blob/main/R
 
 ## Packages
 
-| Package            | What it is                                                                      |
-| ------------------ | ------------------------------------------------------------------------------- |
-| `@wmts-ts/grid`    | Tile grids, and the box of a tile. **Done,** and released as `0.1.0`            |
-| `@wmts-ts/wmts100` | Types for capabilities, generated from the schemas of the OGC                   |
-| `@wmts-ts/request` | The URLs of tiles, feature info and capabilities, without any XML code          |
-| `@wmts-ts/parser`  | Parses and builds capabilities, reads errors, and turns capabilities into grids |
+| Package            | What it is                                                                       |
+| ------------------ | -------------------------------------------------------------------------------- |
+| `@wmts-ts/grid`    | Tile grids, and the box of a tile. **Done**                                      |
+| `@wmts-ts/wmts100` | Types for capabilities, generated from the schemas of the OGC. **Done**          |
+| `@wmts-ts/request` | The URLs of tiles, feature info and capabilities, without any XML code. **Done** |
+| `@wmts-ts/parser`  | Parses and builds capabilities, reads errors, and turns capabilities into grids  |
 
 - **No GML.** The schema of capabilities includes `wmts.xsd`, which brings in all of GML 3.1.1 for the answers to GetFeatureInfo: a parser of 2,465 kB instead of 205. The generator leaves these includes out. The copies of the schemas stay unmodified.
 - **No SOAP.** Map clients use query parameters (KVP) or URL templates (REST).
@@ -27,7 +27,7 @@ The part of the [roadmap of wms-ts](https://github.com/jjwtay/wms-ts/blob/main/R
 
 - **Short CRS names:** `grid.crs` is `EPSG:3857`, however the server writes it. That includes `urn:ogc:def:crs:EPSG:6.18:3:3857` of NASA and the code `900913`.
 - **Level ids of the document,** such as `EPSG:4326:0`, so a level that is missing does not shift the others.
-- **Never guess:** the corner is in the axis order of the CRS, and a scale needs the size of its unit. Both come from `@wms-ts/epsg`, a package that is still to be split from `@wms-ts/request`. About a quarter of the projected systems of EPSG are not in meters. An unknown CRS is an error that names the options `axisOrder` and `metersPerUnit`. These also win over the table, since some servers write the corner in the wrong order.
+- **Never guess:** the corner is in the axis order of the CRS, and a scale needs the size of its unit. Both come from `@wms-ts/epsg`. About a quarter of the projected systems of EPSG are not in meters. An unknown CRS is an error that names the options `axisOrder` and `metersPerUnit`. These also win over the table, since some servers write the corner in the wrong order.
 
 The parser also has the reverse, for those who write capabilities.
 
@@ -60,5 +60,5 @@ The rule is one function in `@wmts-ts/grid`, which `@map-worker/xyz` uses too.
 
 1. `gml-ts` keeps the message of errors like those of France.
 2. `wms-ts` gets `@wms-ts/epsg`, and reads the `FeatureInfoResponse` of WMTS.
-3. Here: `z, x, y` in the grid, the three new packages and a documentation site, as `0.2.0`.
+3. Here: `z, x, y` in the grid, the three new packages and a documentation site, as `0.2.0`. The parser and the site are still to be done.
 4. `map-worker` gets `@map-worker/wmts`: several grids, tiles that share the cache with XYZ and WMS, clicks, and capabilities that are built on the page. The core does not change.

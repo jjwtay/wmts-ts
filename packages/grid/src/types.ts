@@ -33,10 +33,43 @@ export interface TileGrid {
   readonly levels: readonly TileLevel[];
 }
 
-/** Which tile of a grid it is. */
-export interface Tile {
+/** A tile by the name of its level, its column and its row, as WMTS has them. */
+export interface LevelTile {
   /** The `id` of the level. */
   readonly level: string;
+  /** The column, from 0 in the west. */
+  readonly column: number;
+  /** The row, from 0 in the north. */
+  readonly row: number;
+  readonly z?: never;
+  readonly x?: never;
+  readonly y?: never;
+}
+
+/** A tile by `z`, `x` and `y`, as map libraries have them. */
+export interface ZoomTile {
+  /**
+   * The zoom level. In web mercator it is that of all maps on the web, by the size of the area
+   * that a tile has, wherever the grid starts. In other grids it is the position in `levels`,
+   * from 0.
+   */
+  readonly z: number;
+  /** The column, from 0 in the west. */
+  readonly x: number;
+  /** The row, from 0 in the north. */
+  readonly y: number;
+  readonly level?: never;
+  readonly column?: never;
+  readonly row?: never;
+}
+
+/** Which tile of a grid it is: `{ level, column, row }` or `{ z, x, y }`, and never a mix. */
+export type Tile = LevelTile | ZoomTile;
+
+/** A tile that a grid has. */
+export interface FoundTile {
+  /** Its level. */
+  readonly level: TileLevel;
   /** The column, from 0 in the west. */
   readonly column: number;
   /** The row, from 0 in the north. */
