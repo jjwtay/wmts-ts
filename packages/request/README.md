@@ -26,6 +26,8 @@ A tile can also be `{ level, column, row }`: see [which tile](../grid#which-tile
 
 ## The source
 
+`tileSourceOf` of [`@wmts-ts/parser`](../parser) makes one from the capabilities of a server. For a server that you know, you can write it by hand.
+
 A `TileSource` says once how to ask for the tiles of a layer. It is a plain object that stays the same as JSON, so it can be sent to a worker. It has one of these:
 
 - **A `template`** (REST), with variables whose case does not matter: `{Layer}`, `{Style}`, `{TileMatrixSet}`, `{TileMatrix}`, `{TileRow}`, `{TileCol}` and the names of dimensions. A variable without a value is an error.

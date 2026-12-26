@@ -1,6 +1,10 @@
 import { defineConfig } from "vitest/config";
 
-const TESTS = ["packages/*/tests/**/*.test.ts", "scripts/tests/**/*.test.ts"];
+const TESTS = [
+  "packages/*/tests/**/*.test.ts",
+  "scripts/tests/**/*.test.ts",
+  "docs/tests/**/*.test.ts",
+];
 
 export default defineConfig({
   resolve: {

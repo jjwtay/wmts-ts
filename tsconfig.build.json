@@ -9,6 +9,9 @@
     },
     {
       "path": "packages/wmts100/tsconfig.build.json"
+    },
+    {
+      "path": "packages/parser/tsconfig.build.json"
     }
   ]
 }

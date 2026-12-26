@@ -1,7 +1,6 @@
 {
   "name": "@wmts-ts/wmts100",
   "version": "0.1.0",
-  "private": true,
   "description": "TypeScript types for WMTS 1.0.0 capabilities, generated from the OGC schemas.",
   "keywords": [
     "ogc",
@@ -9,7 +8,7 @@
     "typescript",
     "wmts"
   ],
-  "homepage": "https://github.com/jjwtay/wmts-ts/tree/main/packages/wmts100#readme",
+  "homepage": "https://jjwtay.github.io/wmts-ts/packages/wmts100",
   "bugs": "https://github.com/jjwtay/wmts-ts/issues",
   "license": "MIT",
   "repository": {
