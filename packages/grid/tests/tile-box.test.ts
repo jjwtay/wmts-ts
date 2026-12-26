@@ -31,6 +31,23 @@ describe("tileBox", () => {
     }
   });
 
+  it("takes z, x and y too", () => {
+    expect(tileBox(webMercatorQuad, { z: 5, x: 16, y: 10 })).toEqual(
+      tileBox(webMercatorQuad, { level: "5", column: 16, row: 10 }),
+    );
+    expect(tileBox(odd, { z: 1, x: 0, y: 0 })).toEqual([1200, 7700, 1800, 8000]);
+  });
+
+  it("says what the grid does not have", () => {
+    expect(() => tileBox(odd, { level: "2", column: 0, row: 0 })).toThrow(
+      'The grid "odd" has no level "2"',
+    );
+    expect(() => tileBox(odd, { z: 2, x: 0, y: 0 })).toThrow('The grid "odd" has no z 2');
+    expect(() => tileBox(odd, { z: 0, x: 3, y: 0 })).toThrow(
+      'Level "far" of "odd" has 3 columns and 2 rows, and no tile 3, 0',
+    );
+  });
+
   it.each([
     { level: "2", column: 0, row: 0 },
     { level: "far", column: 3, row: 0 },

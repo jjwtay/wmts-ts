@@ -3,6 +3,12 @@
   "references": [
     {
       "path": "packages/grid/tsconfig.build.json"
+    },
+    {
+      "path": "packages/request/tsconfig.build.json"
+    },
+    {
+      "path": "packages/wmts100/tsconfig.build.json"
     }
   ]
 }

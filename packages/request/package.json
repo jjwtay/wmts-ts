@@ -1,0 +1,51 @@
+{
+  "name": "@wmts-ts/request",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Builds the URLs of WMTS requests: tiles, feature info and capabilities.",
+  "keywords": [
+    "getfeatureinfo",
+    "gettile",
+    "ogc",
+    "tiles",
+    "typescript",
+    "wmts"
+  ],
+  "homepage": "https://github.com/jjwtay/wmts-ts/tree/main/packages/request#readme",
+  "bugs": "https://github.com/jjwtay/wmts-ts/issues",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jjwtay/wmts-ts.git",
+    "directory": "packages/request"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "@wmts-ts/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -b tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "prepack": "node ../../scripts/source-condition.ts strip",
+    "postpack": "node ../../scripts/source-condition.ts restore"
+  },
+  "dependencies": {
+    "@wmts-ts/grid": "0.1.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

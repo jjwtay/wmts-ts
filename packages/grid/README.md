@@ -10,10 +10,22 @@ npm install @wmts-ts/grid
 import { tileBox, webMercatorQuad } from "@wmts-ts/grid";
 
 // The tile 5/16/10 of XYZ, as [west, south, east, north]
-const bbox = tileBox(webMercatorQuad, { level: "5", column: 16, row: 10 });
+const bbox = tileBox(webMercatorQuad, { z: 5, x: 16, y: 10 });
 ```
 
-A tile that the grid does not have is a `RangeError`. Tiles beside each other have the very same edge between them.
+A tile that the grid does not have is a `RangeError`. `findTile` gives `undefined` for it instead, and the level of one that it has. Tiles beside each other have the very same edge between them.
+
+## Which tile
+
+Every function takes a tile in one of two ways, and never a mix of them:
+
+- `{ level, column, row }`, as WMTS has it. `level` is the `id` of the level, which can be any text.
+- `{ z, x, y }`, as map libraries have it. `x` is the column and `y` the row, from the north-west.
+
+What `z` is depends on the grid:
+
+- **In web mercator,** it is the zoom that all maps on the web have, wherever the grid starts and whatever its levels are called. A grid whose first level is zoom 6 has no `z: 0`.
+- **In any other grid,** it is the position in `levels`, from 0. That is how OpenLayers and Proj4Leaflet count too.
 
 ## Grids
 
