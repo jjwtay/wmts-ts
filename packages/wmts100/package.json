@@ -1,6 +1,6 @@
 {
   "name": "@wmts-ts/wmts100",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "TypeScript types for WMTS 1.0.0 capabilities, generated from the OGC schemas.",
   "keywords": [
     "ogc",
