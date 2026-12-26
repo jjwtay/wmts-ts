@@ -10,7 +10,7 @@
     "wmts",
     "xyz"
   ],
-  "homepage": "https://github.com/jjwtay/wmts-ts/tree/main/packages/grid#readme",
+  "homepage": "https://jjwtay.github.io/wmts-ts/packages/grid",
   "bugs": "https://github.com/jjwtay/wmts-ts/issues",
   "license": "MIT",
   "repository": {

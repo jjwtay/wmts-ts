@@ -7,5 +7,11 @@
   "rules": {
     "typescript/no-explicit-any": "error"
   },
-  "ignorePatterns": ["**/dist/**", "**/node_modules/**", "**/src/generated/**"]
+  "ignorePatterns": [
+    "**/dist/**",
+    "docs/api/**",
+    "docs/.vitepress/cache/**",
+    "**/node_modules/**",
+    "**/src/generated/**"
+  ]
 }

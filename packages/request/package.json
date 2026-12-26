@@ -1,7 +1,6 @@
 {
   "name": "@wmts-ts/request",
   "version": "0.1.0",
-  "private": true,
   "description": "Builds the URLs of WMTS requests: tiles, feature info and capabilities.",
   "keywords": [
     "getfeatureinfo",
@@ -11,7 +10,7 @@
     "typescript",
     "wmts"
   ],
-  "homepage": "https://github.com/jjwtay/wmts-ts/tree/main/packages/request#readme",
+  "homepage": "https://jjwtay.github.io/wmts-ts/packages/request",
   "bugs": "https://github.com/jjwtay/wmts-ts/issues",
   "license": "MIT",
   "repository": {

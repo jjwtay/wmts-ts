@@ -35,12 +35,13 @@ describe("the packages", () => {
   it("are found, with their imports", () => {
     expect(packages.map(({ manifest }) => manifest.name)).toEqual([
       "@wmts-ts/grid",
+      "@wmts-ts/parser",
       "@wmts-ts/request",
       "@wmts-ts/wmts100",
     ]);
     // It is for everything that has tiles, so it stays small.
     expect(importedPackages(packages[0]?.dir ?? "")).toEqual([]);
-    expect(importedPackages(packages[1]?.dir ?? "")).toEqual(["@wmts-ts/grid"]);
+    expect(importedPackages(packages[2]?.dir ?? "")).toEqual(["@wmts-ts/grid"]);
   });
 
   // The type declarations keep type-only imports, so those have to be installed too.

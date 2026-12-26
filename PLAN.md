@@ -4,12 +4,12 @@ The part of the [roadmap of wms-ts](https://github.com/jjwtay/wms-ts/blob/main/R
 
 ## Packages
 
-| Package            | What it is                                                                       |
-| ------------------ | -------------------------------------------------------------------------------- |
-| `@wmts-ts/grid`    | Tile grids, and the box of a tile. **Done**                                      |
-| `@wmts-ts/wmts100` | Types for capabilities, generated from the schemas of the OGC. **Done**          |
-| `@wmts-ts/request` | The URLs of tiles, feature info and capabilities, without any XML code. **Done** |
-| `@wmts-ts/parser`  | Parses and builds capabilities, reads errors, and turns capabilities into grids  |
+| Package            | What it is                                                                                |
+| ------------------ | ----------------------------------------------------------------------------------------- |
+| `@wmts-ts/grid`    | Tile grids, and the box of a tile. **Done**                                               |
+| `@wmts-ts/wmts100` | Types for capabilities, generated from the schemas of the OGC. **Done**                   |
+| `@wmts-ts/request` | The URLs of tiles, feature info and capabilities, without any XML code. **Done**          |
+| `@wmts-ts/parser`  | Parses and builds capabilities, reads errors, and turns capabilities into grids. **Done** |
 
 - **No GML.** The schema of capabilities includes `wmts.xsd`, which brings in all of GML 3.1.1 for the answers to GetFeatureInfo: a parser of 2,465 kB instead of 205. The generator leaves these includes out. The copies of the schemas stay unmodified.
 - **No SOAP.** Map clients use query parameters (KVP) or URL templates (REST).
@@ -60,5 +60,5 @@ The rule is one function in `@wmts-ts/grid`, which `@map-worker/xyz` uses too.
 
 1. `gml-ts` keeps the message of errors like those of France.
 2. `wms-ts` gets `@wms-ts/epsg`, and reads the `FeatureInfoResponse` of WMTS.
-3. Here: `z, x, y` in the grid, the three new packages and a documentation site, as `0.2.0`. The parser and the site are still to be done.
+3. Here: `z, x, y` in the grid, the three new packages and a documentation site, as `0.2.0`. All but the release is done.
 4. `map-worker` gets `@map-worker/wmts`: several grids, tiles that share the cache with XYZ and WMS, clicks, and capabilities that are built on the page. The core does not change.
