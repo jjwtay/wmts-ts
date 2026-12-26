@@ -2,7 +2,9 @@
 
 Tile grids for WMTS and XYZ: one plain object that describes any grid, and the box of a tile. It has no dependencies, and assumes neither web mercator, nor tiles of 256 pixels, nor scales that double.
 
-**Not published yet.**
+```sh
+npm install @wmts-ts/grid
+```
 
 ```ts
 import { tileBox, webMercatorQuad } from "@wmts-ts/grid";

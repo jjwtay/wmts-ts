@@ -1,8 +1,17 @@
 {
   "name": "@wmts-ts/grid",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0",
   "description": "Tile grids for WMTS and XYZ: one plain object for any grid, and the box of a tile.",
+  "keywords": [
+    "ogc",
+    "tile-grid",
+    "tiles",
+    "typescript",
+    "wmts",
+    "xyz"
+  ],
+  "homepage": "https://github.com/jjwtay/wmts-ts/tree/main/packages/grid#readme",
+  "bugs": "https://github.com/jjwtay/wmts-ts/issues",
   "license": "MIT",
   "repository": {
     "type": "git",

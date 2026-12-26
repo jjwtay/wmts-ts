@@ -2,7 +2,7 @@
 
 Typed libraries for the OGC Web Map Tile Service (WMTS) 1.0.0. A sibling of [wms-ts](https://github.com/jjwtay/wms-ts).
 
-**In progress, and not on npm yet.** The [plan](PLAN.md) has what comes next.
+**In progress:** the [plan](PLAN.md) has what comes next.
 
 | Package                          | What it is                                         |
 | -------------------------------- | -------------------------------------------------- |
@@ -17,7 +17,7 @@ npm install
 npm run check  # formatting, lint, types, tests and build
 ```
 
-[AGENTS.md](AGENTS.md) has the conventions.
+[AGENTS.md](AGENTS.md) has the conventions. Releases are versioned with [changesets](https://github.com/changesets/changesets): `npm run version`, and then `npm run release` to publish.
 
 ## License
 

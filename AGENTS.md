@@ -6,7 +6,7 @@ This repository houses the `@wmts-ts` packages: typed libraries for the OGC Web 
 
 - **`@wmts-ts/grid`** (`packages/grid`): tile grids as plain objects, and the box of a tile. It has no dependencies.
 
-Every package is `private` until its first release.
+A new package is `private` until its first release.
 
 ## Tech Stack & Tooling
 
@@ -45,3 +45,4 @@ Every feature, bug fix, or refactor **must** follow the **Red-Green-Refactor** c
 
 1. `npm run check` passes: `oxfmt --check`, `oxlint` without warnings, type-checking, tests and build.
 2. The `README.md` files are updated to reflect any changes to packages, public APIs, behavior, or examples.
+3. A change that affects a published package has a changeset: run `npm run changeset`.
