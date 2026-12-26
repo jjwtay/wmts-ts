@@ -1,0 +1,8 @@
+{
+  "files": [],
+  "references": [
+    {
+      "path": "packages/grid/tsconfig.build.json"
+    }
+  ]
+}

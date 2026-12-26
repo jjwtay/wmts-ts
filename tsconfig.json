@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["node"],
+    "allowImportingTsExtensions": true,
+    "customConditions": ["@wmts-ts/source"]
+  },
+  "include": ["scripts/**/*.ts", "*.ts"]
+}
