@@ -5,6 +5,9 @@ hero:
   name: wmts-ts
   text: Typed WMTS for TypeScript
   tagline: From the capabilities of a server to the URL of a tile, for any grid and any coordinate reference system.
+  image:
+    src: /logo.svg
+    alt: A folded map cut into tiles, with one tile picked out
   actions:
     - theme: brand
       text: Get started
