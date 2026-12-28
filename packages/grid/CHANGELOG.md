@@ -1,5 +1,11 @@
 # @wmts-ts/grid
 
+## 0.3.0
+
+### Minor Changes
+
+- 8cb4feb: `tilesAround` gives the tiles that touch a tile, never past the edge of the grid.
+
 ## 0.2.0
 
 ### Minor Changes
