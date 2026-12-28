@@ -6,6 +6,7 @@ export { nasaAntarctic, nasaArctic, webMercatorQuad } from "./internal/known-gri
 export { tileBox } from "./internal/tile-box.js";
 export { tileGrid } from "./internal/tile-grid.js";
 export type { TileGridOptions } from "./internal/tile-grid.js";
+export { tilesAround } from "./internal/tiles-around.js";
 export type {
   BoundingBox,
   FoundTile,
