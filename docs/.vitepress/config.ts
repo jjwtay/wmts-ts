@@ -15,6 +15,7 @@ export default defineConfig({
   titleTemplate: ":title · wmts-ts",
   description: "Typed WMTS 1.0.0 for TypeScript: capabilities, tile grids, and the URLs of tiles.",
   base,
+  head: [["link", { rel: "icon", type: "image/svg+xml", href: `${base}logo.svg` }]],
   cleanUrls: true,
   lastUpdated: true,
   srcExclude: ["scripts/**", "tests/**", "README.md"],
@@ -39,6 +40,7 @@ export default defineConfig({
     },
   },
   themeConfig: {
+    logo: "/logo.svg",
     nav,
     sidebar,
     outline: { level: [2, 3] },
