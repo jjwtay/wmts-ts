@@ -1,9 +1,7 @@
-# wmts-ts
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/public/logo-wordmark-dark.svg">
-  <img src="docs/public/logo-wordmark.svg" alt="wmts-ts logo: a folded map cut into tiles, with one tile picked out" height="80">
-</picture>
+<h1 align="center">
+  <!-- One image with its own background: a <picture> follows the color scheme of the system, which can differ from the theme of GitHub. -->
+  <img src="docs/public/logo-banner.svg" alt="wmts-ts" height="120">
+</h1>
 
 Typed libraries for the OGC Web Map Tile Service (WMTS) 1.0.0. A sibling of [wms-ts](https://github.com/jjwtay/wms-ts).
 
