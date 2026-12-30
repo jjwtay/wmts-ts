@@ -57,7 +57,7 @@ parseCapabilities(xml, domParserAdapter, {
 
 A name that the layer does not have is an error, which says what there is. A value of a dimension is taken as it is, since servers can have ranges.
 
-The source has the limits of the layer, so `getTileUrl` gives `undefined` outside of them. It also has what `getFeatureInfoUrl` needs.
+The source has the limits of the layer, so `getTileUrl` gives `undefined` outside of them. A level with several limits has all of them. It also has what `getFeatureInfoUrl` needs.
 
 ## Grids
 

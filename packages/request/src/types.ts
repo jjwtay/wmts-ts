@@ -7,7 +7,10 @@ export type BaseUrl = string | { readonly href: string };
 /** Parameters that WMTS does not have, such as an API key, by name. */
 export type OtherParameters = Readonly<Record<string, string | number | boolean>>;
 
-/** The tiles of one level that a layer has, from the first up to and including the last. */
+/**
+ * The tiles of one level that a layer has, or a part of them: from the first up to and including the
+ * last.
+ */
 export interface TileLimits {
   /** The first and the last column. */
   readonly columns: readonly [first: number, last: number];
@@ -39,10 +42,11 @@ interface SourceOptions {
   readonly dimensions?: Readonly<Record<string, string>>;
   /**
    * The tiles that the layer has, by the `id` of the level. It has none in a level that is not here.
+   * A level in several parts has a list of them, such as for a layer that crosses 180 degrees.
    *
    * @defaultValue All tiles of the grid.
    */
-  readonly limits?: Readonly<Record<string, TileLimits>>;
+  readonly limits?: Readonly<Record<string, TileLimits | readonly TileLimits[]>>;
   /**
    * Parameters that WMTS does not have, such as an API key. One with the name of a
    * parameter of the request, whatever its case, is written in its place.
