@@ -1,5 +1,11 @@
 # @wmts-ts/grid
 
+## 0.4.0
+
+### Minor Changes
+
+- cd84e40: `tileImage` gives what an image of a tile has to show: its box, the coordinate reference system, and its size in pixels, also for screens that have several for one of the page.
+
 ## 0.3.0
 
 ### Minor Changes

@@ -1,6 +1,6 @@
 {
   "name": "@wmts-ts/request",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Builds the URLs of WMTS requests: tiles, feature info and capabilities.",
   "keywords": [
     "getfeatureinfo",
@@ -42,7 +42,7 @@
     "postpack": "node ../../scripts/source-condition.ts restore"
   },
   "dependencies": {
-    "@wmts-ts/grid": "0.3.0"
+    "@wmts-ts/grid": "0.4.0"
   },
   "engines": {
     "node": ">=20"
