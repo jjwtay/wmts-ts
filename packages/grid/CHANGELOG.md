@@ -1,5 +1,11 @@
 # @wmts-ts/grid
 
+## 0.5.0
+
+### Minor Changes
+
+- 2988558: The grids of the OGC for more systems: `worldCrs84Quad`, `worldMercatorWgs84Quad`, `upsArcticWgs84Quad`, `upsAntarcticWgs84Quad`, `europeanEtrs89LaeaQuad`, `netherlandsRdNewQuad` and `canadianNad83Lcc`, and `utmQuad(zone)` for the northern zones of UTM. `tileGrid` has the option `firstLevel`, for levels whose names do not begin with 0.
+
 ## 0.4.0
 
 ### Minor Changes

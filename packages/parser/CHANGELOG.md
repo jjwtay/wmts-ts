@@ -1,5 +1,14 @@
 # @wmts-ts/parser
 
+## 0.5.0
+
+### Patch Changes
+
+- Updated dependencies [2988558]
+  - @wmts-ts/grid@0.5.0
+  - @wmts-ts/request@0.5.0
+  - @wmts-ts/wmts100@0.5.0
+
 ## 0.4.0
 
 ### Patch Changes
