@@ -48,6 +48,7 @@ describe("tileImage", () => {
   it("has whole pixels, and at least one", () => {
     const tile = { level: "near", column: 0, row: 0 };
     expect(tileImage(odd, tile, 1.25)).toMatchObject({ width: 250, height: 4 });
+    expect(tileImage(odd, tile, 1.1)).toMatchObject({ width: 220, height: 3 });
     expect(tileImage(odd, tile, 0.1)).toMatchObject({ width: 20, height: 1 });
   });
 
