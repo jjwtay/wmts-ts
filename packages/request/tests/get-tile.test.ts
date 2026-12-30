@@ -5,6 +5,7 @@ import {
   getTileUrl,
   type KvpTileSource,
   type RestTileSource,
+  type TileLimits,
   type TileSource,
 } from "../src/index.js";
 
@@ -126,12 +127,33 @@ describe.each<[string, TileSource]>([
     // A level without limits is not one of the layer.
     expect(getTileUrl(limited, { z: 4, x: 8, y: 5 })).toBeUndefined();
   });
+
+  it("gives the tiles of each part of a level, and undefined between them", () => {
+    // As NASA has it for what crosses 180 degrees: a part on both sides of the map.
+    const parts = [
+      { columns: [0, 1], rows: [4, 20] },
+      { columns: [30, 31], rows: [4, 10] },
+    ] as const;
+    const limited: TileSource = { ...source, limits: { "5": parts, "6": [] } };
+    const has = (x: number, y: number): boolean =>
+      getTileUrl(limited, { z: 5, x, y }) !== undefined;
+    expect([has(0, 4), has(1, 20), has(30, 4), has(31, 10)]).toEqual([true, true, true, true]);
+    expect([has(2, 4), has(16, 10), has(29, 10)]).toEqual([false, false, false]);
+    // The rows of one part are not those of the other.
+    expect(has(30, 11)).toBe(false);
+    expect(getTileUrl(limited, { z: 6, x: 0, y: 0 })).toBeUndefined();
+  });
 });
 
 describe("TileSource", () => {
   it("is the same after JSON, so it can be kept or sent", () => {
     const source: TileSource = { ...kvp, grid: nasaArctic, limits: {} };
     expect(JSON.parse(JSON.stringify(source))).toEqual(source);
+  });
+
+  it("has one part of a level, or a list of them", () => {
+    type Limits = NonNullable<TileSource["limits"]>[string];
+    expectTypeOf<Limits>().toEqualTypeOf<TileLimits | readonly TileLimits[]>();
   });
 
   it("has a template or a URL for tiles, and not both", () => {

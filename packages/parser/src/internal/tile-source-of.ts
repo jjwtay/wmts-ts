@@ -27,21 +27,21 @@ function formatOf({ Identifier, Format }: Layer, format: string | undefined): st
   return format === undefined ? first : named(Format, (one) => one, format, missing);
 }
 
-function limitsOf({
-  TileMatrixSetLimits,
-}: TileMatrixSetLink): Readonly<Record<string, TileLimits>> | undefined {
-  return (
-    TileMatrixSetLimits &&
-    Object.fromEntries(
-      TileMatrixSetLimits.TileMatrixLimits.map((one) => [
-        one.TileMatrix,
-        {
-          columns: [one.MinTileCol, one.MaxTileCol],
-          rows: [one.MinTileRow, one.MaxTileRow],
-        },
-      ]),
-    )
-  );
+/** The limits of each level, with a list for a level that has several, as NASA writes them. */
+function limitsOf({ TileMatrixSetLimits }: TileMatrixSetLink): TileSource["limits"] {
+  if (TileMatrixSetLimits === undefined) {
+    return undefined;
+  }
+  const levels = new Map<string, TileLimits | readonly TileLimits[]>();
+  for (const one of TileMatrixSetLimits.TileMatrixLimits) {
+    const part: TileLimits = {
+      columns: [one.MinTileCol, one.MaxTileCol],
+      rows: [one.MinTileRow, one.MaxTileRow],
+    };
+    const before = levels.get(one.TileMatrix);
+    levels.set(one.TileMatrix, before === undefined ? part : [before, part].flat());
+  }
+  return Object.fromEntries(levels);
 }
 
 /** The template for feature info in each format that `layer` has one for. */

@@ -52,6 +52,18 @@ Both can have:
 | `limits`     | The first and last column and row of each level, for a layer that does not fill the grid |
 | `params`     | Other parameters, such as an API key                                                     |
 
+A level that the `limits` do not have has no tiles. One that has them in several parts has a list, as for a layer that crosses 180 degrees and is on both sides of the map:
+
+```ts
+const limits: TileSource["limits"] = {
+  "1": { columns: [0, 1], rows: [0, 1] },
+  "2": [
+    { columns: [0, 0], rows: [0, 3] },
+    { columns: [3, 3], rows: [0, 3] },
+  ],
+};
+```
+
 ## What is at a pixel
 
 ```ts

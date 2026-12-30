@@ -12,11 +12,11 @@ export function tileOfSource({ grid, limits }: TileSource, tile: Tile): FoundTil
   if (found === undefined || limits === undefined) {
     return found;
   }
+  const { level, column, row } = found;
   // The names of levels are of the server, so one can be that of a property of every object.
-  const limit = Object.hasOwn(limits, found.level.id) ? limits[found.level.id] : undefined;
-  return limit !== undefined &&
-    isInside(found.column, limit.columns) &&
-    isInside(found.row, limit.rows)
+  const limit = Object.hasOwn(limits, level.id) ? limits[level.id] : undefined;
+  const parts = [limit ?? []].flat();
+  return parts.some(({ columns, rows }) => isInside(column, columns) && isInside(row, rows))
     ? found
     : undefined;
 }

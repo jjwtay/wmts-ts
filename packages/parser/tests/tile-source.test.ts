@@ -27,6 +27,10 @@ const urlOf = (layer: string, options: Partial<TileSourceOptions> = {}, xml = WH
     tile,
   );
 
+/** Limits of one tile of a level. */
+const part = (level: string, row: number, column: number): string =>
+  `<TileMatrixLimits><TileMatrix>PM:${level}</TileMatrix><MinTileRow>${row}</MinTileRow><MaxTileRow>${row}</MaxTileRow><MinTileCol>${column}</MinTileCol><MaxTileCol>${column}</MaxTileCol></TileMatrixLimits>`;
+
 describe("tileSourceOf", () => {
   it("takes the template with the defaults of the document", () => {
     const source = tileSourceOf(capabilities, "roads", { grid: "PM" });
@@ -48,6 +52,23 @@ describe("tileSourceOf", () => {
     expect(source.limits).toEqual({ "PM:1": { columns: [0, 1], rows: [1, 1] } });
     expect(getTileUrl(source, { z: 1, x: 1, y: 0 })).toBeUndefined();
     expect(getTileUrl(source, { z: 0, x: 0, y: 0 })).toBeUndefined();
+  });
+
+  it("has all parts of a level that has several limits, as NASA writes them", () => {
+    const link = `PM</TileMatrixSet><TileMatrixSetLimits>${part("1", 0, 0)}${part("0", 0, 0)}${part("1", 1, 1)}</TileMatrixSetLimits>`;
+    const xml = capabilitiesXml(RIVERS.replace("PM</TileMatrixSet>", link) + MERCATOR);
+    const source = tileSourceOf(parseCapabilities(xml, adapter), "rivers", { grid: "PM" });
+    expect(source.limits).toEqual({
+      "PM:0": { columns: [0, 0], rows: [0, 0] },
+      "PM:1": [
+        { columns: [0, 0], rows: [0, 0] },
+        { columns: [1, 1], rows: [1, 1] },
+      ],
+    });
+    expect(getTileUrl(source, { z: 1, x: 0, y: 0 })).toBeDefined();
+    expect(getTileUrl(source, { z: 1, x: 1, y: 1 })).toBeDefined();
+    expect(getTileUrl(source, { z: 1, x: 1, y: 0 })).toBeUndefined();
+    expect(JSON.parse(JSON.stringify(source))).toEqual(source);
   });
 
   it("takes another style, format and time", () => {

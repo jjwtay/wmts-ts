@@ -72,5 +72,9 @@ describe("getFeatureInfoUrl", () => {
   it("gives undefined for a tile that the layer does not have", () => {
     expect(getFeatureInfoUrl(kvp, { ...options, tile: { z: 0, x: 1, y: 0 } })).toBeUndefined();
     expect(getFeatureInfoUrl({ ...kvp, limits: {} }, options)).toBeUndefined();
+    const here = { columns: [16, 16], rows: [10, 10] } as const;
+    const there = { columns: [0, 1], rows: [10, 10] } as const;
+    expect(getFeatureInfoUrl({ ...kvp, limits: { "5": [there, here] } }, options)).toBeDefined();
+    expect(getFeatureInfoUrl({ ...kvp, limits: { "5": [there] } }, options)).toBeUndefined();
   });
 });
