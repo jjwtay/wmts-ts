@@ -75,3 +75,15 @@ export interface FoundTile {
   /** The row, from 0 in the north. */
   readonly row: number;
 }
+
+/** What the image of a tile has to show, and how large it is. */
+export interface TileImage {
+  /** The coordinate reference system of `bbox`: that of the grid. */
+  readonly crs: string;
+  /** The box of the tile. */
+  readonly bbox: BoundingBox;
+  /** The width of the image, in pixels of the image. */
+  readonly width: number;
+  /** The height of the image, in pixels of the image. */
+  readonly height: number;
+}

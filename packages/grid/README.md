@@ -15,6 +15,13 @@ const bbox = tileBox(webMercatorQuad, { z: 5, x: 16, y: 10 });
 
 A tile that the grid does not have is a `RangeError`. `findTile` gives `undefined` for it instead, and the level of one that it has. Tiles beside each other have the very same edge between them.
 
+`tileImage` gives the same box with the size of the image, for drawing the tile. The last argument is how many pixels of the image there are for one of the page:
+
+```ts
+const { crs, bbox, width, height } = tileImage(webMercatorQuad, { z: 5, x: 16, y: 10 }, 2);
+// EPSG:3857, the box of the tile, and 512 × 512 pixels
+```
+
 `tilesAround` gives the up to eight tiles that touch one, never past the edge of the grid, such as to load them before a map is moved:
 
 ```ts
