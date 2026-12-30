@@ -43,11 +43,25 @@ What `z` is depends on the grid:
 
 ## Grids
 
-| Grid              | CRS         | Tiles     | Levels                     |
-| ----------------- | ----------- | --------- | -------------------------- |
-| `webMercatorQuad` | `EPSG:3857` | 256 × 256 | 0 to 24                    |
-| `nasaArctic`      | `EPSG:3413` | 512 × 512 | 0 to 8, those of NASA GIBS |
-| `nasaAntarctic`   | `EPSG:3031` | 512 × 512 | 0 to 5, those of NASA GIBS |
+| Grid                     | CRS                          | Tiles     | Levels                                  |
+| ------------------------ | ---------------------------- | --------- | --------------------------------------- |
+| `webMercatorQuad`        | `EPSG:3857`                  | 256 × 256 | 0 to 24                                 |
+| `worldCrs84Quad`         | `CRS:84`                     | 256 × 256 | 0 to 23, the first with 2 × 1 tiles     |
+| `worldMercatorWgs84Quad` | `EPSG:3395`                  | 256 × 256 | 0 to 24                                 |
+| `upsArcticWgs84Quad`     | `EPSG:5041`                  | 256 × 256 | 0 to 24                                 |
+| `upsAntarcticWgs84Quad`  | `EPSG:5042`                  | 256 × 256 | 0 to 24                                 |
+| `utmQuad(zone)`          | `EPSG:32601` to `EPSG:32660` | 256 × 256 | **1** to 24, the first with 1 × 2 tiles |
+| `europeanEtrs89LaeaQuad` | `EPSG:3035`                  | 256 × 256 | 0 to 15                                 |
+| `netherlandsRdNewQuad`   | `EPSG:28992`                 | 256 × 256 | 0 to 16                                 |
+| `canadianNad83Lcc`       | `EPSG:3978`                  | 256 × 256 | 0 to 25, whose scales do not double     |
+| `nasaArctic`             | `EPSG:3413`                  | 512 × 512 | 0 to 8, those of NASA GIBS              |
+| `nasaAntarctic`          | `EPSG:3031`                  | 512 × 512 | 0 to 5, those of NASA GIBS              |
+
+All but those of NASA are in the [registry of the OGC](https://github.com/opengeospatial/2D-Tile-Matrix-Set/tree/master/registry/json), and their `id` is the name there, such as `WebMercatorQuad`. An application only gets those that it imports.
+
+- **UTM begins with level 1,** so `z` and the name of a level are not the same: `{ z: 0, x, y }` is a tile of the level `"1"`. The grids are for the northern zones, and go on to the south pole with negative numbers. The OGC has none for `EPSG:32701` to `EPSG:32760`.
+- **Many servers have the tiles of `worldCrs84Quad` in `EPSG:4326`.** `{ ...worldCrs84Quad, crs: "EPSG:4326" }` is the grid for them, since x is first in every grid.
+- **The scales of Canada in the registry** are for a screen with 96 pixels per inch, and WMTS has pixels of 0.28 mm. `resolution` is right for both.
 
 `tileGrid` makes others, whose scale doubles with each level:
 
@@ -61,7 +75,7 @@ const grid = tileGrid({
 }); // level 0 has 2 × 1 tiles
 ```
 
-The first level has one row or one column of tiles. They start in the north-west corner of the bounds, and can reach past their east and south.
+The first level has one row or one column of tiles. They start in the north-west corner of the bounds, and can reach past their east and south. The levels are named from `"0"`, or from the option `firstLevel`.
 
 A grid is a plain object, so you can also write one yourself, with any scales:
 
