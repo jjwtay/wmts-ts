@@ -1,4 +1,18 @@
-import { nasaArctic, tileBox, type TileGrid, tileGrid, webMercatorQuad } from "@wmts-ts/grid";
+import {
+  canadianNad83Lcc,
+  europeanEtrs89LaeaQuad,
+  nasaArctic,
+  netherlandsRdNewQuad,
+  tileBox,
+  type TileGrid,
+  tileGrid,
+  upsAntarcticWgs84Quad,
+  upsArcticWgs84Quad,
+  utmQuad,
+  webMercatorQuad,
+  worldCrs84Quad,
+  worldMercatorWgs84Quad,
+} from "@wmts-ts/grid";
 import type { TileMatrixSet } from "@wmts-ts/wmts100";
 import { fastXmlParserAdapter as adapter } from "@xmlez/adapter-fast-xml-parser";
 import { describe, expect, expectTypeOf, it } from "vitest";
@@ -139,6 +153,33 @@ describe("tileMatrixSetOf", () => {
       SupportedCRS: "urn:ogc:def:crs:OGC:1.3:CRS84",
       TileMatrix: [{ TopLeftCorner: [-180, 90] }],
     });
+  });
+
+  it("knows the system of every grid of the OGC", () => {
+    const zones = Array.from({ length: 60 }, (_, index) => utmQuad(index + 1));
+    const others = [
+      canadianNad83Lcc,
+      europeanEtrs89LaeaQuad,
+      netherlandsRdNewQuad,
+      upsAntarcticWgs84Quad,
+      upsArcticWgs84Quad,
+      worldCrs84Quad,
+      worldMercatorWgs84Quad,
+    ];
+    for (const grid of [...zones, ...others]) {
+      expect(tileMatrixSetOf(grid).TileMatrix).toHaveLength(grid.levels.length);
+    }
+  });
+
+  it("writes the grids of Europe and Canada as servers have them", () => {
+    // The corner has y first in this system.
+    const europe = tileMatrixSetOf(europeanEtrs89LaeaQuad);
+    expect(europe.SupportedCRS).toBe("urn:ogc:def:crs:EPSG::3035");
+    expect(europe.TileMatrix[0]?.TopLeftCorner).toEqual([5500000, 2000000]);
+    // From the capabilities of Natural Resources Canada, December 2026.
+    const [first] = tileMatrixSetOf(canadianNad83Lcc).TileMatrix;
+    expect(first?.ScaleDenominator).toBeCloseTo(137016643.080888, 4);
+    expect(first?.TopLeftCorner).toEqual([-34655800, 39310000]);
   });
 
   it("needs options for an unknown CRS too", () => {

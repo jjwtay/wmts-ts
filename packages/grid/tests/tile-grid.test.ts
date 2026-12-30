@@ -44,6 +44,14 @@ describe("tileGrid", () => {
     expect(grid.levels[0]).toMatchObject({ resolution: 1, size: [2, 1] });
   });
 
+  it("names its first level after `firstLevel`, and changes nothing else", () => {
+    const { levels } = tileGrid({ ...world, firstLevel: 1 });
+    expect(levels.map(({ id }) => id)).toEqual(["1", "2", "3"]);
+    expect(levels.map((level, index) => ({ ...level, id: String(index) }))).toEqual(
+      tileGrid(world).levels,
+    );
+  });
+
   it("goes on where the grid of NASA ends", () => {
     const bounds = [-4194304, -4194304, 4194304, 4194304] as const;
     const grid = tileGrid({
@@ -66,6 +74,8 @@ describe("tileGrid", () => {
     { tileSize: [256, 25.6] },
     { levels: 0 },
     { levels: 1.5 },
+    { firstLevel: -1 },
+    { firstLevel: 0.5 },
   ])("refuses %o", (more) => {
     expect(() => tileGrid({ ...world, ...more })).toThrow(RangeError);
   });
