@@ -59,6 +59,15 @@ describe.each(ADAPTERS)("capabilities with %s", (_name, adapter) => {
     expect(() => parseCapabilities(xml, adapter)).not.toThrow();
   });
 
+  it("counts the elements of one name in the path of a report", () => {
+    const paths: string[] = [];
+    const xml = capabilitiesXml(
+      ROADS.replace("<ows:Identifier>", "<ows:BoundingBox/><ows:Identifier>"),
+    );
+    parseCapabilities(xml, adapter, { onReport: ({ path }) => paths.push(path) });
+    expect(paths).toEqual(["/Capabilities/Contents/Layer[0]/BoundingBox[0]"]);
+  });
+
   it("throws at the first error when asked to", () => {
     const xml = capabilitiesXml(UNNAMED);
     expect(() => parseCapabilities(xml, adapter, { errors: "throw" })).toThrow(XmlDataError);
