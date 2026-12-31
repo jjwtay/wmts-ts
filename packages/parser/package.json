@@ -1,6 +1,6 @@
 {
   "name": "@wmts-ts/parser",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "Parse and build WMTS 1.0.0 capabilities as typed objects, turn them into tile grids and sources, and read errors.",
   "keywords": [
     "builder",
@@ -44,9 +44,9 @@
   },
   "dependencies": {
     "@wms-ts/epsg": ">=0.15.0 <1.0.0",
-    "@wmts-ts/grid": "0.6.0",
-    "@wmts-ts/request": "0.6.0",
-    "@wmts-ts/wmts100": "0.6.0",
+    "@wmts-ts/grid": "0.6.1",
+    "@wmts-ts/request": "0.6.1",
+    "@wmts-ts/wmts100": "0.6.1",
     "@xmlez/adapter": ">=0.18.0 <1.0.0"
   },
   "engines": {

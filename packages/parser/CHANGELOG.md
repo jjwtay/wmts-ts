@@ -1,5 +1,14 @@
 # @wmts-ts/parser
 
+## 0.6.1
+
+### Patch Changes
+
+- a84f57f: The `path` of a report or an error counts the elements with the same name. In a layer with one `WGS84BoundingBox`, the first `BoundingBox` after it is now `BoundingBox[0]`, and was `BoundingBox[1]`. The same goes for `Get` and `Post`, among others. What is read and written stays the same.
+- @wmts-ts/grid@0.6.1
+  - @wmts-ts/request@0.6.1
+  - @wmts-ts/wmts100@0.6.1
+
 ## 0.6.0
 
 ### Minor Changes
