@@ -1,6 +1,6 @@
 {
   "name": "@wmts-ts/grid",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "Tile grids for WMTS and XYZ: one plain object for any grid, and the box of a tile.",
   "keywords": [
     "ogc",
